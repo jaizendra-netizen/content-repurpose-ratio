@@ -1,0 +1,31 @@
+#!/usr/bin/env lua
+local dir = arg[0]:match("^(.*)/bin/[^/]*$") or "."
+package.path = dir .. "/?.lua;" .. dir .. "/?/init.lua;" .. package.path
+local M = require("content_repurpose_ratio")
+
+local USAGE = "usage: content-repurpose-ratio assets.csv\nCSV columns: asset_id, kind, derived_from (empty for an original). More: https://www.onegtmlab.dev/growth-playbooks/claude-code-for-marketing\n"
+local function fail(msg, usage)
+  io.stderr:write("error: " .. msg .. "\n")
+  if usage then io.stderr:write(USAGE) end
+  os.exit(1)
+end
+
+if arg[1] == "-h" or arg[1] == "--help" or #arg == 0 then
+  io.stderr:write(USAGE)
+  os.exit(#arg == 0 and 2 or 0)
+end
+
+local pos = {}
+for _, a in ipairs(arg) do
+  if a:match("^%-") then fail("unknown option " .. a, true) end
+  pos[#pos + 1] = a
+end
+if #pos ~= 1 then fail("expected one CSV file", true) end
+
+local f, err = io.open(pos[1], "r")
+if not f then fail(tostring(err)) end
+local text = f:read("a"); f:close()
+if text == nil then fail("cannot read " .. pos[1]) end
+local ok, res = pcall(M.analyze, text)
+if not ok then fail(tostring(res)) end
+io.write(M.render(res))

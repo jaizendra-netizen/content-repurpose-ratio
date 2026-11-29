@@ -1,0 +1,10 @@
+asset_id,kind,derived_from
+a1,Article,
+a2,video,
+a3,Article,
+p1,post,a1
+p2,Post,a1
+v1,video,a1
+c1,clip,v1
+q1,quote,p1
+s1,post,a2

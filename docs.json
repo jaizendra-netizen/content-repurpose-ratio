@@ -1,0 +1,10 @@
+{
+  "name": "content-repurpose-ratio",
+  "description": "Lua library and CLI: how many pieces were derived from each original asset, the repurpose ratio and originals never reused, from a CSV.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
